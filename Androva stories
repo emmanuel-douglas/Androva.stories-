@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Androva.stories – Global Storytelling</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        primary: '#6C63FF',
+                        'primary-dark': '#5a52d9',
+                        surface: '#f8f7fc',
+                        'surface-dark': '#12121a',
+                        card: '#ffffff',
+                        'card-dark': '#1e1e2a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #f8f7fc;
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+        body.dark {
+            background: #12121a;
+            color: #f0eef6;
+        }
+        body.dark .bg-surface {
+            background: #12121a;
+        }
+        body.dark .bg-card {
+            background: #1e1e2a;
+        }
+        body.dark .text-secondary {
+            color: #a8a4b8;
+        }
+        body.dark .border-light {
+            border-color: #2a2a3a;
+        }
+        body.dark .shadow-soft {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        body.dark .shadow-card {
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+        .bg-surface {
+            background: #f8f7fc;
+        }
+        .bg-card {
+            background: #ffffff;
+        }
+        .text-secondary {
+            color: #6b6a7a;
+        }
+        .border-light {
+            border-color: #e8e6f0;
+        }
+        .shadow-soft {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+        }
+        .shadow-card {
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        }
+        .shadow-card:hover {
+            box-shadow: 0 8px 28px rgba(108, 99, 255, 0.10);
+            transform: translateY(-2px);
+        }
+        .transition-all {
+            transition: all 0.25s ease;
+        }
+        .category-scroll::-webkit-scrollbar {
+            height: 3px;
+        }
+        .category-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .category-scroll::-webkit-scrollbar-thumb {
+            background: #6C63FF;
+            border-radius: 12px;
+        }
+        .side-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .side-menu.open {
+            transform: translateX(0);
+        }
+        .overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .btn-primary {
+            background: #6C63FF;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: #5a52d9;
+            transform: scale(0.98);
+        }
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+        .like-btn.active {
+            color: #ef4444;
+        }
+        .fav-btn.active {
+            color: #f59e0b;
+        }
+        .story-card {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+        .story-card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #e8e6f0;
+        }
+        body.dark .story-card-img {
+            background: #2a2a3a;
+        }
+        .badge-new {
+            background: #6C63FF;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+        .badge-trending {
+            background: #f59e0b;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+        .badge-verified {
+            background: #10b981;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+        .category-chip {
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.2s;
+            cursor: pointer;
+            background: #f0eef8;
+            color: #4a4960;
+        }
+        body.dark .category-chip {
+            background: #2a2a3e;
+            color: #c8c4d8;
+        }
+        .category-chip.active {
+            background: #6C63FF;
+            color: white;
+        }
+        body.dark .category-chip.active {
+            background: #6C63FF;
+            color: white;
+        }
+        .category-chip:active {
+            transform: scale(0.95);
+        }
+        .input-field {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 2px solid #e8e6f0;
+            background: #faf9fe;
+            font-size: 15px;
+            transition: border 0.2s;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+        body.dark .input-field {
+            background: #1a1a28;
+            border-color: #2e2e42;
+            color: #f0eef6;
+        }
+        .input-field:focus {
+            border-color: #6C63FF;
+        }
+        .input-field::placeholder {
+            color: #a8a4b8;
+        }
+        textarea.input-field {
+            resize: vertical;
+            min-height: 160px;
+        }
+        select.input-field {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b6a7a' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+        body.dark select.input-field {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a8a4b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b6a7a;
+        }
+        body.dark .empty-state {
+            color: #a8a4b8;
+        }
+        .empty-state .icon {
+            font-size: 56px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        .read-content p {
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        body.dark .read-content p {
+            color: #e0def0;
+        }
+        .read-content h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 1.8rem 0 0.8rem;
+        }
+        .share-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.2s;
+            font-size: 20px;
+        }
+        .share-btn:hover {
+            background: rgba(108, 99, 255, 0.1);
+        }
+        .interact-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+            color: #6b6a7a;
+        }
+        body.dark .interact-btn {
+            color: #a8a4b8;
+        }
+        .interact-btn:hover {
+            background: rgba(108, 99, 255, 0.08);
+        }
+        .interact-btn.like-btn.active {
+            color: #ef4444;
+        }
+        .interact-btn.fav-btn.active {
+            color: #f59e0b;
+        }
+        .interact-btn .count {
+            font-size: 13px;
+            font-weight: 500;
+            min-width: 16px;
+        }
+        @media (max-width: 480px) {
+            .story-card-img {
+                height: 150px;
+            }
+            .category-chip {
+                font-size: 13px;
+                padding: 5px 14px;
+            }
+            .input-field {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in {
+            animation: fadeInUp 0.4s ease forwards;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #1e1e2a;
+            color: #f0eef6;
+            padding: 12px 28px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 999;
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        body.dark .toast {
+            background: #2a2a3e;
+            color: #f0eef6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <div id="root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js">
+    </script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useCallback, useMemo, useRef, createContext, useContext } = React;
+
+        // ─── Toast System ───────────────────────────────────────────────
+        let toastTimeout = null;
+
+        function showToast(message) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = message;
+            el.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        // ─── Data ──────────────────────────────────────────────────────
+        const CATEGORIES = ['All', 'Top', 'Mystery', 'Educational', 'Sci-Fi'];
+
+        const INITIAL_STORIES = [{
+            id: 1,
+            title: "The Lost City of Zara",
+            category: "Mystery",
+            author: "Elena M.",
+            readingTime: "5 min read",
+            content: "Deep in the Amazon rainforest, a team of archaeologists stumbled upon an ancient city that shouldn't exist. The locals called it Zara — the city that appears only during the full moon. As they ventured deeper, they realized the city wasn't abandoned. It was waiting. Every stone told a story, every corridor held a secret. But the greatest mystery wasn't the city itself — it was why the world had forgotten it. And why the jungle was trying to hide it again.",
+            image: "https://picsum.photos/seed/mystery1/600/350",
+            likes: 42,
+            favorites: 18,
+            isLiked: false,
+            isFavorited: false,
+            isNew: true,
+            isTrending: true,
+            isVerified: false,
+            date: "2024-01-15"
+        }, {
+            id: 2,
+            title: "Quantum Leaps: The Future of Learning",
+            category: "Educational",
+            author: "Dr. Samuel K.",
+            readingTime: "7 min read",
+            content: "Education is undergoing a quantum shift. No longer confined to four walls, learning is becoming immersive, personalized, and boundaryless. From AI tutors that adapt to each student's pace, to virtual labs where experiments defy physics — the classroom of tomorrow is here today. But with great power comes great responsibility. How do we ensure that technology bridges the gap, rather than widens it? This is the question that will define the next generation of learners.",
+            image: "https://picsum.photos/seed/edu1/600/350",
+            likes: 28,
+            favorites: 12,
+            isLiked: false,
+            isFavorited: false,
+            isNew: false,
+            isTrending: false,
+            isVerified: true,
+            date: "2024-01-10"
+        }, {
+            id: 3,
+            title: "Echoes of the Stars",
+            category: "Sci-Fi",
+            author: "Leo N.",
+            readingTime: "6 min read",
+            content: "In the year 2178, humanity received a signal from the edge of the known universe. It wasn't a message — it was a memory. The stars were singing, and their song told the story of a civilization that had mastered time itself. But as we listened closer, we realized the song was a warning. Some echoes should never be answered. And some doors, once opened, can never be closed.",
+            image: "https://picsum.photos/seed/scifi1/600/350",
+            likes: 56,
+            favorites: 24,
+            isLiked: false,
+            isFavorited: false,
+            isNew: true,
+            isTrending: true,
+            isVerified: false,
+            date: "2024-01-18"
+        }, {
+            id: 4,
+            title: "The Last Lighthouse Keeper",
+            category: "Real-life",
+            author: "Maria S.",
+            readingTime: "4 min read",
+            content: "For forty years, Thomas kept the lighthouse on the edge of the world. He saw storms that could swallow ships, and sunsets that painted the sky in gold. But more than the weather, he watched the people — the fishermen, the wanderers, the lost souls who found their way home because of his light. When they automated the lighthouse, Thomas didn't leave. He stayed, because some lights aren't about technology. They're about hope. And hope, he learned, never fades.",
+            image: "https://picsum.photos/seed/real1/600/350",
+            likes: 34,
+            favorites: 9,
+            isLiked: false,
+            isFavorited: false,
+            isNew: false,
+            isTrending: false,
+            isVerified: true,
+            date: "2024-01-05"
+        }, {
+            id: 5,
+            title: "The Algorithm's Daughter",
+            category: "Sci-Fi",
+            author: "Aria W.",
+            readingTime: "8 min read",
+            content: "She was born from code, raised by data, and loved by a machine. But when the system that created her began to fail, she had to make a choice — save the world that feared her, or let it burn. In the end, she realized that humanity's greatest flaw wasn't their fear of the unknown. It was their inability to see that the unknown was already inside them.",
+            image: "https://picsum.photos/seed/scifi2/600/350",
+            likes: 67,
+            favorites: 31,
+            isLiked: false,
+            isFavorited: false,
+            isNew: true,
+            isTrending: true,
+            isVerified: false,
+            date: "2024-01-20"
+        }, {
+            id: 6,
+            title: "Lessons from the Baobab Tree",
+            category: "Educational",
+            author: "Prof. Amara O.",
+            readingTime: "5 min read",
+            content: "The Baobab tree stands for centuries, weathering droughts, storms, and the passage of time. In many African cultures, it's a symbol of resilience, community, and wisdom. But what can we learn from it today? As we face climate change, social upheaval, and a rapidly changing world, the Baobab teaches us that strength isn't about being unbreakable — it's about adapting, storing water for dry days, and providing shelter for those who need it.",
+            image: "https://picsum.photos/seed/edu2/600/350",
+            likes: 22,
+            favorites: 7,
+            isLiked: false,
+            isFavorited: false,
+            isNew: false,
+            isTrending: false,
+            isVerified: true,
+            date: "2024-01-02"
+        }, {
+            id: 7,
+            title: "The Vanishing Hour",
+            category: "Mystery",
+            author: "Detective R. Chen",
+            readingTime: "6 min read",
+            content: "Every day at 3:47 PM, the clock in the old town square stops. Not mechanically — it simply refuses to move. The townsfolk have accepted it as a quirk, but one historian discovered that 3:47 PM was the exact time a child disappeared in 1942. As she dug deeper, she found that the clock wasn't just a timepiece — it was a gateway. And someone, or something, was trying to come through.",
+            image: "https://picsum.photos/seed/mystery2/600/350",
+            likes: 38,
+            favorites: 14,
+            isLiked: false,
+            isFavorited: false,
+            isNew: false,
+            isTrending: false,
+            isVerified: false,
+            date: "2024-01-08"
+        }, {
+            id: 8,
+            title: "A Thousand Miles Home",
+            category: "Real-life",
+            author: "James M.",
+            readingTime: "9 min read",
+            content: "He walked a thousand miles across the savannah, not for gold or glory, but to find a place he could call home. Along the way, he met strangers who became friends, faced dangers that tested his spirit, and discovered that home isn't a place — it's the people who wait for you at the end of the road. This is a story of resilience, of the human spirit, and of the journey that changes us all.",
+            image: "https://picsum.photos/seed/real2/600/350",
+            likes: 51,
+            favorites: 22,
+            isLiked: false,
+            isFavorited: false,
+            isNew: false,
+            isTrending: true,
+            isVerified: false,
+            date: "2024-01-12"
+        }];
+
+        // ─── Context ──────────────────────────────────────────────────
+        const AppContext = createContext();
+
+        function AppProvider({ children }) {
+            const [darkMode, setDarkMode] = useState(() => {
+                const stored = localStorage.getItem('androva-dark');
+                return stored ? JSON.parse(stored) : false;
+            });
+            const [stories, setStories] = useState(() => {
+                const stored = localStorage.getItem('androva-stories');
+                if (stored) {
+                    try {
+                        const parsed = JSON.parse(stored);
+                        return parsed.map(s => ({ ...s, isLiked: false, isFavorited: false }));
+                    } catch { return INITIAL_STORIES; }
+                }
+                return INITIAL_STORIES;
+            });
+            const [selectedCategory, setSelectedCategory] = useState('All');
+            const [searchQuery, setSearchQuery] = useState('');
+            const [isMenuOpen, setIsMenuOpen] = useState(false);
+            const [isSearchOpen, setIsSearchOpen] = useState(false);
+            const [currentPage, setCurrentPage] = useState('home');
+            const [selectedStoryId, setSelectedStoryId] = useState(null);
+            const [favorites, setFavorites] = useState(() => {
+                const stored = localStorage.getItem('androva-favorites');
+                return stored ? JSON.parse(stored) : [];
+            });
+
+            useEffect(() => {
+                localStorage.setItem('androva-dark', JSON.stringify(darkMode));
+                document.body.classList.toggle('dark', darkMode);
+            }, [darkMode]);
+
+            useEffect(() => {
+                localStorage.setItem('androva-stories', JSON.stringify(stories));
+            }, [stories]);
+
+            useEffect(() => {
+                localStorage.setItem('androva-favorites', JSON.stringify(favorites));
+            }, [favorites]);
+
+            const toggleLike = useCallback((id) => {
+                setStories(prev => prev.map(s => {
+                    if (s.id === id) {
+                        const newLiked = !s.isLiked;
+                        return {
+                            ...s,
+                            isLiked: newLiked,
+                            likes: newLiked ? s.likes + 1 : s.likes - 1
+                        };
+                    }
+                    return s;
+                }));
+            }, []);
+
+            const toggleFavorite = useCallback((id) => {
+                setStories(prev => prev.map(s => {
+                    if (s.id === id) {
+                        const newFav = !s.isFavorited;
+                        const story = { ...s, isFavorited: newFav };
+                        setFavorites(prevFav => {
+                            if (newFav) {
+                                if (!prevFav.includes(id)) return [...prevFav, id];
+                            } else {
+                                return prevFav.filter(fid => fid !== id);
+                            }
+                            return prevFav;
+                        });
+                        return story;
+                    }
+                    return s;
+                }));
+            }, []);
+
+            const addStory = useCallback((newStory) => {
+                const story = {
+                    ...newStory,
+                    id: Date.now() + Math.random() * 1000,
+                    likes: 0,
+                    favorites: 0,
+                    isLiked: false,
+                    isFavorited: false,
+                    isNew: true,
+                    isTrending: false,
+                    isVerified: false,
+                    date: new Date().toISOString().slice(0, 10),
+                    readingTime: `${Math.ceil(newStory.content.split(' ').length / 200)} min read`
+                };
+                setStories(prev => [story, ...prev]);
+                showToast('✨ Story published!');
+            }, []);
+
+            const getFilteredStories = useCallback(() => {
+                let filtered = [...stories];
+                // Category filter
+                if (selectedCategory !== 'All') {
+                    if (selectedCategory === 'Top') {
+                        filtered = filtered.filter(s => s.isTrending);
+                    } else {
+                        filtered = filtered.filter(s => s.category === selectedCategory);
+                    }
+                }
+                // Search filter
+                if (searchQuery.trim()) {
+                    const q = searchQuery.toLowerCase().trim();
+                    filtered = filtered.filter(s =>
+                        s.title.toLowerCase().includes(q) ||
+                        s.category.toLowerCase().includes(q) ||
+                        s.author.toLowerCase().includes(q)
+                    );
+                }
+                return filtered;
+            }, [stories, selectedCategory, searchQuery]);
+
+            const getStory = useCallback((id) => {
+                return stories.find(s => s.id === id);
+            }, [stories]);
+
+            const getFavoritedStories = useCallback(() => {
+                return stories.filter(s => s.isFavorited);
+            }, [stories]);
+
+            const value = {
+                darkMode,
+                setDarkMode,
+                stories,
+                setStories,
+                selectedCategory,
+                setSelectedCategory,
+                searchQuery,
+                setSearchQuery,
+                isMenuOpen,
+                setIsMenuOpen,
+                isSearchOpen,
+                setIsSearchOpen,
+                currentPage,
+                setCurrentPage,
+                selectedStoryId,
+                setSelectedStoryId,
+                favorites,
+                toggleLike,
+                toggleFavorite,
+                addStory,
+                getFilteredStories,
+                getStory,
+                getFavoritedStories,
+                showToast,
+            };
+
+            return React.createElement(AppContext.Provider, { value }, children);
+        }
+
+        function useApp() {
+            return useContext(AppContext);
+        }
+
+        // ─── Components ──────────────────────────────────────────────
+
+        // Navbar
+        function Navbar() {
+            const {
+                darkMode,
+                setDarkMode,
+                isMenuOpen,
+                setIsMenuOpen,
+                isSearchOpen,
+                setIsSearchOpen,
+                searchQuery,
+                setSearchQuery,
+                setCurrentPage,
+                currentPage,
+                showToast
+            } = useApp();
+
+            const handleSearch = (e) => {
+                if (e.key === 'Enter' && searchQuery.trim()) {
+                    setCurrentPage('search');
+                    setIsSearchOpen(false);
+                    showToast(`Searching for "${searchQuery}"`);
+                }
+            };
+
+            return React.createElement('header', {
+                className: `sticky top-0 z-40 bg-card/90 backdrop-blur-lg border-b border-light px-4 py-3 flex items-center justify-between transition-all`,
+                style: { backdropFilter: 'blur(16px)' }
+            }, [
+                React.createElement('button', {
+                    key: 'hamburger',
+                    onClick: () => setIsMenuOpen(true),
+                    className: 'text-2xl w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface transition-colors',
+                    'aria-label': 'Open menu'
+                }, '☰'),
+
+                React.createElement('div', {
+                    key: 'title',
+                    className: 'flex-1 text-center cursor-pointer',
+                    onClick: () => { setCurrentPage('home');
+                        setSearchQuery(''); }
+                }, [
+                    React.createElement('span', {
+                        className: 'font-extrabold text-xl tracking-tight',
+                        style: { color: '#6C63FF' }
+                    }, 'Androva.'),
+                    React.createElement('span', {
+                        className: 'font-light text-xl tracking-tight'
+                    }, 'stories')
+                ]),
+
+                React.createElement('div', { key: 'right', className: 'flex items-center gap-1' }, [
+                    React.createElement('button', {
+                        key: 'search',
+                        onClick: () => {
+                            if (isSearchOpen) {
+                                setIsSearchOpen(false);
+                                setSearchQuery('');
+                            } else {
+                                setIsSearchOpen(true);
+                            }
+                        },
+                        className: 'text-xl w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface transition-colors',
+                        'aria-label': 'Search'
+                    }, '🔍'),
+
+                    isSearchOpen && React.createElement('div', {
+                        key: 'search-input',
+                        className: 'fixed top-0 left-0 right-0 z-50 bg-card p-4 shadow-lg border-b border-light animate-[fadeInUp_0.2s_ease]'
+                    }, [
+                        React.createElement('div', {
+                            key: 'wrapper',
+                            className: 'flex items-center gap-3 max-w-2xl mx-auto'
+                        }, [
+                            React.createElement('input', {
+                                key: 'input',
+                                type: 'text',
+                                placeholder: 'Search stories, categories...',
+                                value: searchQuery,
+                                onChange: (e) => setSearchQuery(e.target.value),
+                                onKeyDown: handleSearch,
+                                className: 'input-field flex-1',
+                                autoFocus: true
+                            }),
+                            React.createElement('button', {
+                                key: 'close',
+                                onClick: () => { setIsSearchOpen(false);
+                                    setSearchQuery(''); },
+                                className: 'text-2xl w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface transition-colors'
+                            }, '✕')
+                        ])
+                    ])
+                ])
+            ]);
+        }
+
+        // Category Navigation
+        function CategoryNav() {
+            const { selectedCategory, setSelectedCategory } = useApp();
+            const containerRef = useRef(null);
+
+            useEffect(() => {
+                if (containerRef.current) {
+                    const activeEl = containerRef.current.querySelector('.category-chip.active');
+                    if (activeEl) {
+                        activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                }
+            }, [selectedCategory]);
+
+            return React.createElement('div', {
+                ref: containerRef,
+                className: 'px-4 py-3 overflow-x-auto category-scroll flex gap-2 bg-surface/50 border-b border-light/50 transition-all'
+            }, CATEGORIES.map(cat =>
+                React.createElement('button', {
+                    key: cat,
+                    onClick: () => setSelectedCategory(cat),
+                    className: `category-chip ${selectedCategory === cat ? 'active' : ''}`
+                }, cat)
+            ));
+        }
+
+        // Story Card
+        function StoryCard({ story }) {
+            const { toggleLike, toggleFavorite, setCurrentPage, setSelectedStoryId, darkMode } = useApp();
+
+            const handleCardClick = () => {
+                setSelectedStoryId(story.id);
+                setCurrentPage('read');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const handleShare = async (e) => {
+                e.stopPropagation();
+                const url = `${window.location.origin}?story=${story.id}`;
+                if (navigator.share) {
+                    try {
+                        await navigator.share({ title: story.title, text: `Read "${story.title}" on Androva.stories`, url });
+                    } catch { /* user cancelled */ }
+                } else {
+                    navigator.clipboard?.writeText(url).then(() => {
+                        showToast('🔗 Link copied to clipboard!');
+                    }).catch(() => {
+                        showToast('🔗 Share: ' + url);
+                    });
+                }
+            };
+
+            return React.createElement('div', {
+                className: `story-card bg-card shadow-card hover:shadow-card transition-all cursor-pointer fade-in`,
+                onClick: handleCardClick,
+                style: { animationDelay: `${(story.id % 5) * 60}ms` }
+            }, [
+                // Image
+                React.createElement('div', { key: 'img-wrap', className: 'relative' }, [
+                    React.createElement('img', {
+                        key: 'img',
+                        src: story.image,
+                        alt: story.title,
+                        className: 'story-card-img',
+                        loading: 'lazy'
+                    }),
+                    React.createElement('div', {
+                        key: 'badges',
+                        className: 'absolute top-3 left-3 flex gap-2 flex-wrap'
+                    }, [
+                        story.isNew && React.createElement('span', { key: 'new', className: 'badge-new' }, 'New'),
+                        story.isTrending && React.createElement('span', { key: 'trending', className: 'badge-trending' },
+                            '🔥 Trending'),
+                        story.isVerified && React.createElement('span', { key: 'verified', className: 'badge-verified' },
+                            '✅ Verified')
+                    ])
+                ]),
+
+                // Content
+                React.createElement('div', { key: 'body', className: 'p-4' }, [
+                    React.createElement('h3', {
+                        key: 'title',
+                        className: 'font-bold text-lg leading-snug mb-1 line-clamp-2'
+                    }, story.title),
+                    React.createElement('div', {
+                        key: 'meta',
+                        className: 'flex items-center gap-2 text-sm text-secondary flex-wrap'
+                    }, [
+                        React.createElement('span', { key: 'cat' }, story.category),
+                        React.createElement('span', { key: 'dot1' }, '·'),
+                        React.createElement('span', { key: 'author' }, `by ${story.author}`),
+                        React.createElement('span', { key: 'dot2' }, '·'),
+                        React.createElement('span', { key: 'time' }, story.readingTime)
+                    ]),
+
+                    // Interactions
+                    React.createElement('div', {
+                        key: 'actions',
+                        className: 'flex items-center gap-1 mt-3 pt-2 border-t border-light/50'
+                    }, [
+                        React.createElement('button', {
+                            key: 'like',
+                            onClick: (e) => { e.stopPropagation();
+                                toggleLike(story.id); },
+                            className: `interact-btn like-btn ${story.isLiked ? 'active' : ''}`
+                        }, [
+                            React.createElement('span', { key: 'icon' }, story.isLiked ? '❤️' : '🤍'),
+                            React.createElement('span', { key: 'count', className: 'count' }, story.likes || 0)
+                        ]),
+                        React.createElement('button', {
+                            key: 'fav',
+                            onClick: (e) => { e.stopPropagation();
+                                toggleFavorite(story.id); },
+                            className: `interact-btn fav-btn ${story.isFavorited ? 'active' : ''}`
+                        }, [
+                            React.createElement('span', { key: 'icon' }, story.isFavorited ? '⭐' : '☆'),
+                            React.createElement('span', { key: 'count', className: 'count' }, story.favorites || 0)
+                        ]),
+                        React.createElement('button', {
+                            key: 'share',
+                            onClick: handleShare,
+                            className: 'interact-btn ml-auto'
+                        }, [
+                            React.createElement('span', { key: 'icon' }, '🔗'),
+                            React.createElement('span', { key: 'label', className: 'text-xs font-medium' }, 'Share')
+                        ])
+                    ])
+                ])
+            ]);
+        }
+
+        // Side Menu
+        function SideMenu() {
+            const {
+                isMenuOpen,
+                setIsMenuOpen,
+                darkMode,
+                setDarkMode,
+                setCurrentPage,
+                currentPage,
+                showToast
+            } = useApp();
+
+            const menuItems = [
+                { id: 'home', label: '🏠 Home', page: 'home' },
+                { id: 'write', label: '✍️ Write Story', page: 'write' },
+                { id: 'favorites', label: '⭐ Favorites', page: 'favorites' },
+                { id: 'join', label: '🔑 Join / Login', page: 'home', action: () => showToast('🔐 Auth coming soon!') },
+                { id: 'privacy', label: '📄 Privacy Policy', page: 'home', action: () => showToast('📄 Privacy Policy') },
+            ];
+
+            const handleItemClick = (item) => {
+                if (item.action) {
+                    item.action();
+                } else if (item.page) {
+                    setCurrentPage(item.page);
+                }
+                setIsMenuOpen(false);
+            };
+
+            return React.createElement(React.Fragment, null, [
+                // Overlay
+                React.createElement('div', {
+                    key: 'overlay',
+                    className: `overlay fixed inset-0 bg-black/40 z-50 ${isMenuOpen ? 'active' : ''}`,
+                    onClick: () => setIsMenuOpen(false)
+                }),
+                // Menu panel
+                React.createElement('div', {
+                    key: 'panel',
+                    className: `side-menu fixed top-0 left-0 h-full w-[72%] max-w-sm bg-card shadow-2xl z-50 flex flex-col p-6 ${isMenuOpen ? 'open' : ''}`
+                }, [
+                    // Header
+                    React.createElement('div', {
+                        key: 'header',
+                        className: 'flex items-center justify-between pb-4 border-b border-light'
+                    }, [
+                        React.createElement('div', { key: 'brand' }, [
+                            React.createElement('span', { className: 'font-extrabold text-xl', style: { color: '#6C63FF' } },
+                                'Androva.'),
+                            React.createElement('span', { className: 'font-light text-xl' }, 'stories')
+                        ]),
+                        React.createElement('button', {
+                            key: 'close',
+                            onClick: () => setIsMenuOpen(false),
+                            className: 'text-2xl w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface transition-colors'
+                        }, '✕')
+                    ]),
+
+                    // Items
+                    React.createElement('nav', {
+                        key: 'nav',
+                        className: 'flex-1 py-6 flex flex-col gap-1'
+                    }, menuItems.map(item =>
+                        React.createElement('button', {
+                            key: item.id,
+                            onClick: () => handleItemClick(item),
+                            className: `flex items-center gap-3 px-4 py-3 rounded-xl w-full text-left transition-all hover:bg-surface/60 ${currentPage === item.page ? 'font-semibold text-primary' : ''}`
+                        }, [
+                            React.createElement('span', { key: 'icon' }, item.label.split(' ')[0]),
+                            React.createElement('span', { key: 'label' }, item.label.split(' ').slice(1).join(' '))
+                        ])
+                    )),
+
+                    // Theme toggle at bottom
+                    React.createElement('div', {
+                        key: 'theme',
+                        className: 'pt-4 border-t border-light flex items-center justify-between'
+                    }, [
+                        React.createElement('span', { className: 'text-sm font-medium' }, '🌓 Appearance'),
+                        React.createElement('button', {
+                            onClick: () => setDarkMode(!darkMode),
+                            className: 'px-4 py-2 rounded-xl bg-surface text-sm font-medium transition-all hover:bg-surface/80'
+                        }, darkMode ? '☀️ Light' : '🌙 Dark')
+                    ])
+                ])
+            ]);
+        }
+
+        // ─── Pages ──────────────────────────────────────────────────
+
+        // Home Page
+        function HomePage() {
+            const { getFilteredStories, stories, setCurrentPage, darkMode } = useApp();
+            const filtered = getFilteredStories();
+            const verifiedStories = stories.filter(s => s.isVerified);
+
+            return React.createElement('div', { className: 'px-4 pb-24 pt-2 max-w-4xl mx-auto' }, [
+                // Featured by Androva
+                verifiedStories.length > 0 && React.createElement('div', {
+                    key: 'featured',
+                    className: 'mb-6'
+                }, [
+                    React.createElement('div', {
+                        key: 'header',
+                        className: 'flex items-center gap-2 mb-3'
+                    }, [
+                        React.createElement('span', { key: 'icon', className: 'text-lg' }, '✨'),
+                        React.createElement('h2', {
+                            key: 'title',
+                            className: 'font-semibold text-base'
+                        }, 'Featured by Androva')
+                    ]),
+                    React.createElement('div', {
+                        key: 'grid',
+                        className: 'grid grid-cols-1 sm:grid-cols-2 gap-4'
+                    }, verifiedStories.slice(0, 2).map(s =>
+                        React.createElement(StoryCard, { key: s.id, story: s })
+                    ))
+                ]),
+
+                // All stories
+                React.createElement('div', { key: 'all' }, [
+                    React.createElement('div', {
+                        key: 'header',
+                        className: 'flex items-center justify-between mb-3'
+                    }, [
+                        React.createElement('h2', {
+                            key: 'title',
+                            className: 'font-semibold text-base'
+                        }, filtered.length === 0 ? 'No stories found' : 'All Stories'),
+                        React.createElement('span', {
+                            key: 'count',
+                            className: 'text-sm text-secondary'
+                        }, `${filtered.length} ${filtered.length === 1 ? 'story' : 'stories'}`)
+                    ]),
+                    filtered.length === 0 ? React.createElement('div', {
+                        key: 'empty',
+                        className: 'empty-state'
+                    }, [
+                        React.createElement('div', { key: 'icon', className: 'icon' }, '📖'),
+                        React.createElement('p', { key: 'msg' }, 'No stories match your selection.'),
+                        React.createElement('p', { key: 'sub', className: 'text-sm mt-2' }, 'Try a different category or search.')
+                    ]) : React.createElement('div', {
+                        key: 'grid',
+                        className: 'grid grid-cols-1 sm:grid-cols-2 gap-5'
+                    }, filtered.map(s =>
+                        React.createElement(StoryCard, { key: s.id, story: s })
+                    ))
+                ])
+            ]);
+        }
+
+        // Read Story Page
+        function ReadStoryPage() {
+            const { getStory, selectedStoryId, setCurrentPage, toggleLike, toggleFavorite, darkMode } = useApp();
+            const story = getStory(selectedStoryId);
+
+            useEffect(() => {
+                if (!story) {
+                    setCurrentPage('home');
+                }
+            }, [story, setCurrentPage]);
+
+            if (!story) return null;
+
+            const handleShare = async () => {
+                const url = `${window.location.origin}?story=${story.id}`;
+                if (navigator.share) {
+                    try {
+                        await navigator.share({ title: story.title, text: `Read "${story.title}" on Androva.stories`, url });
+                    } catch { /* user cancelled */ }
+                } else {
+                    navigator.clipboard?.writeText(url).then(() => {
+                        showToast('🔗 Link copied!');
+                    }).catch(() => {
+                        showToast('🔗 ' + url);
+                    });
+                }
+            };
+
+            return React.createElement('div', {
+                className: 'px-4 pb-24 pt-2 max-w-3xl mx-auto fade-in'
+            }, [
+                // Back
+                React.createElement('button', {
+                    key: 'back',
+                    onClick: () => setCurrentPage('home'),
+                    className: 'flex items-center gap-2 text-secondary hover:text-primary transition-colors mb-4 text-sm font-medium'
+                }, ['←', 'Back to stories']),
+
+                // Title
+                React.createElement('h1', {
+                    key: 'title',
+                    className: 'text-2xl sm:text-3xl font-extrabold leading-tight mb-2'
+                }, story.title),
+
+                // Meta
+                React.createElement('div', {
+                    key: 'meta',
+                    className: 'flex flex-wrap items-center gap-2 text-sm text-secondary mb-4'
+                }, [
+                    React.createElement('span', { key: 'cat' }, story.category),
+                    React.createElement('span', { key: 'dot1' }, '·'),
+                    React.createElement('span', { key: 'author' }, `by ${story.author}`),
+                    React.createElement('span', { key: 'dot2' }, '·'),
+                    React.createElement('span', { key: 'time' }, story.readingTime),
+                    story.isVerified && React.createElement('span', { key: 'verified', className: 'badge-verified ml-2' },
+                        '✅ Verified')
+                ]),
+
+                // Image
+                React.createElement('img', {
+                    key: 'img',
+                    src: story.image,
+                    alt: story.title,
+                    className: 'w-full rounded-2xl max-h-[380px] object-cover mb-6 shadow-soft'
+                }),
+
+                // Content
+                React.createElement('div', {
+                    key: 'content',
+                    className: 'read-content prose prose-lg max-w-none'
+                }, story.content.split('\n').map((p, i) =>
+                    p.trim() ? React.createElement('p', { key: i, className: 'mb-4' }, p) : null
+                )),
+
+                // Actions
+                React.createElement('div', {
+                    key: 'actions',
+                    className: 'flex items-center gap-4 mt-8 pt-4 border-t border-light flex-wrap'
+                }, [
+                    React.createElement('button', {
+                        key: 'like',
+                        onClick: () => toggleLike(story.id),
+                        className: `interact-btn like-btn ${story.isLiked ? 'active' : ''} text-lg`
+                    }, [
+                        React.createElement('span', { key: 'icon' }, story.isLiked ? '❤️' : '🤍'),
+                        React.createElement('span', { key: 'count', className: 'count' }, story.likes || 0)
+                    ]),
+                    React.createElement('button', {
+                        key: 'fav',
+                        onClick: () => toggleFavorite(story.id),
+                        className: `interact-btn fav-btn ${story.isFavorited ? 'active' : ''} text-lg`
+                    }, [
+                        React.createElement('span', { key: 'icon' }, story.isFavorited ? '⭐' : '☆'),
+                        React.createElement('span', { key: 'count', className: 'count' }, story.favorites || 0)
+                    ]),
+                    React.createElement('button', {
+                        key: 'share',
+                        onClick: handleShare,
+                        className: 'interact-btn text-lg ml-auto'
+                    }, ['🔗', React.createElement('span', { key: 'label', className: 'text-sm font-medium ml-1' }, 'Share')])
+                ])
+            ]);
+        }
+
+        // Write Story Page
+        function WriteStoryPage() {
+            const { addStory, setCurrentPage, darkMode } = useApp();
+            const [title, setTitle] = useState('');
+            const [category, setCategory] = useState('Mystery');
+            const [content, setContent] = useState('');
+            const [image, setImage] = useState('');
+            const [isSubmitting, setIsSubmitting] = useState(false);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (!title.trim() || !content.trim()) {
+                    showToast('Please fill in title and content.');
+                    return;
+                }
+                setIsSubmitting(true);
+                const newStory = {
+                    title: title.trim(),
+                    category,
+                    content: content.trim(),
+                    image: image.trim() || `https://picsum.photos/seed/${Date.now()}/600/350`,
+                    author: 'Anonymous Writer',
+                };
+                addStory(newStory);
+                setIsSubmitting(false);
+                setTitle('');
+                setCategory('Mystery');
+                setContent('');
+                setImage('');
+                setCurrentPage('home');
+            };
+
+            return React.createElement('div', {
+                className: 'px-4 pb-24 pt-2 max-w-2xl mx-auto fade-in'
+            }, [
+                React.createElement('button', {
+                    key: 'back',
+                    onClick: () => setCurrentPage('home'),
+                    className: 'flex items-center gap-2 text-secondary hover:text-primary transition-colors mb-4 text-sm font-medium'
+                }, ['←', 'Back']),
+
+                React.createElement('h1', {
+                    key: 'title',
+                    className: 'text-2xl font-extrabold mb-6'
+                }, '✍️ Write a Story'),
+
+                React.createElement('form', {
+                    key: 'form',
+                    onSubmit: handleSubmit,
+                    className: 'space-y-5'
+                }, [
+                    React.createElement('div', { key: 'title-field' }, [
+                        React.createElement('label', { className: 'block text-sm font-medium mb-1.5' }, 'Story Title'),
+                        React.createElement('input', {
+                            type: 'text',
+                            placeholder: 'Give your story a compelling title...',
+                            value: title,
+                            onChange: (e) => setTitle(e.target.value),
+                            className: 'input-field',
+                            required: true
+                        })
+                    ]),
+                    React.createElement('div', { key: 'cat-field' }, [
+                        React.createElement('label', { className: 'block text-sm font-medium mb-1.5' }, 'Category'),
+                        React.createElement('select', {
+                            value: category,
+                            onChange: (e) => setCategory(e.target.value),
+                            className: 'input-field'
+                        }, CATEGORIES.filter(c => c !== 'All' && c !== 'Top').map(c =>
+                            React.createElement('option', { key: c, value: c }, c)
+                        ))
+                    ]),
+                    React.createElement('div', { key: 'content-field' }, [
+                        React.createElement('label', { className: 'block text-sm font-medium mb-1.5' }, 'Story Content'),
+                        React.createElement('textarea', {
+                            placeholder: 'Write your story here... (minimum 50 words)',
+                            value: content,
+                            onChange: (e) => setContent(e.target.value),
+                            className: 'input-field',
+                            required: true,
+                            rows: 8
+                        })
+                    ]),
+                    React.createElement('div', { key: 'image-field' }, [
+                        React.createElement('label', { className: 'block text-sm font-medium mb-1.5' }, 'Image URL (optional)'),
+                        React.createElement('input', {
+                            type: 'url',
+                            placeholder: 'https://... or leave blank for random',
+                            value: image,
+                            onChange: (e) => setImage(e.target.value),
+                            className: 'input-field'
+                        })
+                    ]),
+                    React.createElement('button', {
+                        key: 'submit',
+                        type: 'submit',
+                        disabled: isSubmitting,
+                        className: 'btn-primary w-full flex items-center justify-center gap-2 text-base'
+                    }, [
+                        isSubmitting ? '⏳ Publishing...' : '🚀 Publish Story'
+                    ])
+                ])
+            ]);
+        }
+
+        // Favorites Page
+        function FavoritesPage() {
+            const { getFavoritedStories, setCurrentPage, darkMode } = useApp();
+            const favorites = getFavoritedStories();
+
+            return React.createElement('div', {
+                className: 'px-4 pb-24 pt-2 max-w-4xl mx-auto fade-in'
+            }, [
+                React.createElement('button', {
+                    key: 'back',
+                    onClick: () => setCurrentPage('home'),
+                    className: 'flex items-center gap-2 text-secondary hover:text-primary transition-colors mb-4 text-sm font-medium'
+                }, ['←', 'Back']),
+
+                React.createElement('h1', {
+                    key: 'title',
+                    className: 'text-2xl font-extrabold mb-2'
+                }, '⭐ Favorites'),
+
+                React.createElement('p', {
+                    key: 'sub',
+                    className: 'text-secondary text-sm mb-6'
+                }, favorites.length === 0 ? '' : `${favorites.length} saved ${favorites.length === 1 ? 'story' : 'stories'}`),
+
+                favorites.length === 0 ? React.createElement('div', {
+                    key: 'empty',
+                    className: 'empty-state'
+                }, [
+                    React.createElement('div', { key: 'icon', className: 'icon' }, '⭐'),
+                    React.createElement('p', { key: 'msg', className: 'text-lg font-medium' }, 'No favorites yet'),
+                    React.createElement('p', { key: 'sub', className: 'text-sm mt-2' }, 'Start exploring and save stories you love.')
+                ]) : React.createElement('div', {
+                    key: 'grid',
+                    className: 'grid grid-cols-1 sm:grid-cols-2 gap-5'
+                }, favorites.map(s =>
+                    React.createElement(StoryCard, { key: s.id, story: s })
+                ))
+            ]);
+        }
+
+        // Search Results Page
+        function SearchPage() {
+            const { getFilteredStories, setCurrentPage, searchQuery, setSearchQuery, darkMode } = useApp();
+            const results = getFilteredStories();
+
+            return React.createElement('div', {
+                className: 'px-4 pb-24 pt-2 max-w-4xl mx-auto fade-in'
+            }, [
+                React.createElement('button', {
+                    key: 'back',
+                    onClick: () => { setCurrentPage('home');
+                        setSearchQuery(''); },
+                    className: 'flex items-center gap-2 text-secondary hover:text-primary transition-colors mb-4 text-sm font-medium'
+                }, ['←', 'Back']),
+
+                React.createElement('div', {
+                    key: 'header',
+                    className: 'flex items-center justify-between mb-2'
+                }, [
+                    React.createElement('h1', {
+                        key: 'title',
+                        className: 'text-2xl font-extrabold'
+                    }, `🔍 "${searchQuery}"`),
+                    React.createElement('span', {
+                        key: 'count',
+                        className: 'text-sm text-secondary'
+                    }, `${results.length} results`)
+                ]),
+
+                results.length === 0 ? React.createElement('div', {
+                    key: 'empty',
+                    className: 'empty-state'
+                }, [
+                    React.createElement('div', { key: 'icon', className: 'icon' }, '🔍'),
+                    React.createElement('p', { key: 'msg', className: 'text-lg font-medium' }, 'No results found'),
+                    React.createElement('p', { key: 'sub', className: 'text-sm mt-2' }, 'Try a different search term.')
+                ]) : React.createElement('div', {
+                    key: 'grid',
+                    className: 'grid grid-cols-1 sm:grid-cols-2 gap-5'
+                }, results.map(s =>
+                    React.createElement(StoryCard, { key: s.id, story: s })
+                ))
+            ]);
+        }
+
+        // ─── App ──────────────────────────────────────────────────────
+
+        function App() {
+            const { currentPage, isMenuOpen } = useApp();
+
+            let page;
+            if (currentPage === 'home') page = React.createElement(HomePage, { key: 'home' });
+            else if (currentPage === 'read') page = React.createElement(ReadStoryPage, { key: 'read' });
+            else if (currentPage === 'write') page = React.createElement(WriteStoryPage, { key: 'write' });
+            else if (currentPage === 'favorites') page = React.createElement(FavoritesPage, { key: 'favorites' });
+            else if (currentPage === 'search') page = React.createElement(SearchPage, { key: 'search' });
+            else page = React.createElement(HomePage, { key: 'home' });
+
+            return React.createElement(React.Fragment, null, [
+                React.createElement(Navbar, { key: 'navbar' }),
+                currentPage === 'home' && React.createElement(CategoryNav, { key: 'categories' }),
+                React.createElement('main', { key: 'main', className: 'pb-8' }, page),
+                React.createElement(SideMenu, { key: 'sidemenu' }),
+                // Prevent scroll when menu open
+                isMenuOpen && React.createElement('style', { key: 'noscroll' }, 'body { overflow: hidden; }')
+            ]);
+        }
+
+        // ─── Mount ────────────────────────────────────────────────────
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(
+            React.createElement(AppProvider, null,
+                React.createElement(App, null)
+            )
+        );
+    </script>
+
+</body>
+</html>
